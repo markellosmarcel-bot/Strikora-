@@ -23,7 +23,18 @@ namespace Strikora.Localization
             { "match.halftime", new[] { "Mi-temps", "Half-time", "Mapumziko", "استراحة الشوطين", "Descanso", "Intervalo", "Halbzeit", "Intervallo", "Devre arası", "中场休息", "ハーフタイム" } },
             { "match.finished", new[] { "Match terminé", "Match finished", "Mechi imeisha", "انتهت المباراة", "Partido finalizado", "Jogo terminado", "Spiel beendet", "Partita terminata", "Maç bitti", "比赛结束", "試合終了" } },
             { "common.confirm", new[] { "Confirmer", "Confirm", "Thibitisha", "تأكيد", "Confirmar", "Confirmar", "Bestätigen", "Conferma", "Onayla", "确认", "確認" } },
-            { "common.cancel", new[] { "Annuler", "Cancel", "Ghairi", "إلغاء", "Cancelar", "Cancelar", "Abbrechen", "Annulla", "İptal", "取消", "キャンセル" } }
+            { "common.cancel", new[] { "Annuler", "Cancel", "Ghairi", "إلغاء", "Cancelar", "Cancelar", "Abbrechen", "Annulla", "İptal", "取消", "キャンセル" } },
+            { "menu.football", new[] { "Football", "Football", "Kandanda", "كرة القدم", "Fútbol", "Futebol", "Fußball", "Calcio", "Futbol", "足球", "サッカー" } },
+            { "menu.basketball", new[] { "Basketball", "Basketball", "Mpira wa kikapu", "كرة السلة", "Baloncesto", "Basquetebol", "Basketball", "Pallacanestro", "Basketbol", "篮球", "バスケットボール" } },
+            { "menu.career", new[] { "Carrière", "Career", "Kazi", "المسيرة", "Carrera", "Carreira", "Karriere", "Carriera", "Kariyer", "生涯模式", "キャリア" } },
+            { "menu.tournament", new[] { "Tournoi", "Tournament", "Mashindano", "بطولة", "Torneo", "Torneio", "Turnier", "Torneo", "Turnuva", "锦标赛", "大会" } },
+            { "match.duration", new[] { "Durée du match", "Match duration", "Muda wa mechi", "مدة المباراة", "Duración del partido", "Duração da partida", "Spieldauer", "Durata della partita", "Maç süresi", "比赛时长", "試合時間" } },
+            { "match.minutes10", new[] { "10 minutes", "10 minutes", "Dakika 10", "١٠ دقائق", "10 minutos", "10 minutos", "10 Minuten", "10 minuti", "10 dakika", "10分钟", "10分" } },
+            { "match.minutes15", new[] { "15 minutes", "15 minutes", "Dakika 15", "١٥ دقيقة", "15 minutos", "15 minutos", "15 Minuten", "15 minuti", "15 dakika", "15分钟", "15分" } },
+            { "match.minutes30", new[] { "30 minutes", "30 minutes", "Dakika 30", "٣٠ دقيقة", "30 minutos", "30 minutos", "30 Minuten", "30 minuti", "30 dakika", "30分钟", "30分" } },
+            { "match.overtime", new[] { "Prolongation", "Overtime", "Muda wa ziada", "وقت إضافي", "Prórroga", "Prolongamento", "Verlängerung", "Supplementari", "Uzatma", "加时赛", "延長戦" } },
+            { "common.loading", new[] { "Chargement…", "Loading…", "Inapakia…", "جارٍ التحميل…", "Cargando…", "A carregar…", "Wird geladen…", "Caricamento…", "Yükleniyor…", "正在加载…", "読み込み中…" } },
+            { "common.error", new[] { "Une erreur est survenue", "Something went wrong", "Hitilafu imetokea", "حدث خطأ", "Se ha producido un error", "Ocorreu um erro", "Ein Fehler ist aufgetreten", "Si è verificato un errore", "Bir hata oluştu", "发生错误", "エラーが発生しました" } }
         };
 
         public StrikoraLanguage CurrentLanguage { get; private set; } = StrikoraLanguage.English;
