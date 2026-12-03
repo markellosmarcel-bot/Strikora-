@@ -60,3 +60,10 @@ No rigged realistic human models or animation libraries have been imported; full
 - Football discipline now reports a yellow card for each caution and a separate send-off event on the second yellow; a direct red card reports a red card and send-off.
 - Basketball possession distinguishes same-team offensive rebounds (14-second reset) from defensive rebounds (new 24-second possession).
 - Failed substitution validation no longer consumes one of the three substitution windows; a window is opened only after the requested player change is validated.
+
+- TacticalInstructions assets now define pressing intensity, attacking approach, pressure range, width and defensive-line settings; TeamTacticsController applies the supported runtime settings to team AI.
+- SimpleTeamAI now accepts runtime tactical targets and pressure/movement parameters.
+- MatchCareerRecorder connects completed football and basketball scores to the local career progression and virtual currency reward system; tied basketball games await a winner/overtime resolution.
+- TeamSelection now rejects selecting the same club for both sides and validates club IDs.
+- LeagueTable ranking handles null entries and clamps invalid negative score/point inputs.
+- LeagueScheduleGenerator creates single- or double-round-robin schedules, including odd-sized leagues with a bye.
