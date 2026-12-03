@@ -51,7 +51,6 @@ namespace Strikora.Editor
             SetObjectReference(footballHud, "scoreboard", scoreboard);
             SetObjectReference(footballHud, "clock", clock);
             SetObjectReference(footballHud, "footballFlow", footballFlow);
-            SetReference(footballHud, "basketballMode", 0);
             SportsBall footballBall = CreateBall(new Vector3(0f, 1f, 0f), systems.transform, "Football");
             TeamLineup homeLineup = CreateTeamAnchor("Home Team - Assign TeamLineup asset", new Vector3(0f, 0f, -43f), root.transform);
             SetObjectReference(footballHud, "homeLineup", homeLineup);
