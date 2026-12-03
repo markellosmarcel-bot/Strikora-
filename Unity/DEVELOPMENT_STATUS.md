@@ -56,3 +56,7 @@ No rigged realistic human models or animation libraries have been imported; full
 - FootballMatchFlowController divides the chosen total duration into two equal halves.
 - BasketballMatchFlowController divides the chosen total duration into four equal periods, with breaks and pause/resume.
 - MatchClock now reports remaining time and pauses cleanly; all match durations use real elapsed seconds.
+
+- Football discipline now reports a yellow card for each caution and a separate send-off event on the second yellow; a direct red card reports a red card and send-off.
+- Basketball possession distinguishes same-team offensive rebounds (14-second reset) from defensive rebounds (new 24-second possession).
+- Failed substitution validation no longer consumes one of the three substitution windows; a window is opened only after the requested player change is validated.
