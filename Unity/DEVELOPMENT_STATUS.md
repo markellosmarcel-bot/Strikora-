@@ -50,3 +50,9 @@ No rigged realistic human models or animation libraries have been imported; full
 
 - CareerProgressionService records completed match outcomes, non-negative in-game rewards and unique unlocks in the local career save.
 - StrikoraGameSettings persists volume, quality and target frame rate and applies saved values before the first scene.
+
+- MatchDurationSettings adds persistent 10, 15 and 30 minute total-match choices shared by football and basketball.
+- MatchDurationSelector exposes simple methods for pre-match UI buttons.
+- FootballMatchFlowController divides the chosen total duration into two equal halves.
+- BasketballMatchFlowController divides the chosen total duration into four equal periods, with breaks and pause/resume.
+- MatchClock now reports remaining time and pauses cleanly; all match durations use real elapsed seconds.
