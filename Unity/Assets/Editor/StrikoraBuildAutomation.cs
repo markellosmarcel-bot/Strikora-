@@ -28,9 +28,12 @@ namespace Strikora.Editor
                 throw new BuildFailedException("STRIKORA_BUILD_OUTPUT environment variable is required.");
 
             foreach (string scene in RequiredScenes)
-                if (!File.Exists(scene))
+            {
+                string absoluteScene = Path.GetFullPath(Path.Combine(Application.dataPath, "..", scene));
+                if (!File.Exists(absoluteScene))
                     throw new BuildFailedException("Missing generated scene: " + scene +
                         ". Run STRIKORA > Scenes > Generate Football and Basketball Foundations first.");
+            }
 
             BuildTarget target;
             BuildTargetGroup group;
