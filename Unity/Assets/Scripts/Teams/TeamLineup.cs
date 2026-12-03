@@ -22,6 +22,14 @@ namespace Strikora.Teams
         private readonly HashSet<string> benchIds = new HashSet<string>();
 
         public TeamDefinition Team => team;
+        public GameObject GetFirstActivePlayer() => spawned.Count > 0 ? spawned[0] : null;
+        public GameObject GetPlayer(string athleteId) =>
+            !string.IsNullOrEmpty(athleteId) && activeById.TryGetValue(athleteId, out GameObject player) ? player : null;
+
+        private void Start()
+        {
+            if (team != null && formation != null) SpawnLineup();
+        }
 
         public void Configure(TeamDefinition value, FormationDefinition shape)
         {
