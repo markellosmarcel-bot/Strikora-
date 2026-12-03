@@ -142,5 +142,8 @@ The project still requires real humanoid 3D assets and animation clips, complete
 - Team lineup ball targets are serialized into generated scenes; the release audit checks for the two generated arena scene files.
 - AthleteActionButtonBinder.cs and AthleteBallActions.cs provide callable pass/shoot actions for mobile UI and keyboard fallback.
 
+- Added StrikoraBuildAutomation.cs and a manual GitHub Actions workflow for Android APK/AAB, Windows, Linux, macOS and iOS Xcode-project builds. It requires generated scene files and a UNITY_LICENSE repository secret; the workflow has not yet been run.
+- Expanded the match HUD translation table and runtime labels for the eleven requested languages, including football periods and basketball quarters.
+
 ## Verification boundary
 All changes above are committed source code only. The Unity Editor has not been run in this environment: .unity scene files are not confirmed generated, no Humanoid character models or animation packs have been imported, and C# compilation/play-mode tests have not been executed. The runtime HUD and AI therefore remain unverified until opened and tested in Unity 6. Premium store billing and receipt verification are still not connected.
