@@ -28,11 +28,13 @@ namespace Strikora.Gameplay
         private VirtualJoystick joystick;
         private AthleteController controlledAthlete;
         private AthleteBallActions ballActions;
+        private FollowCamera followCamera;
         private bool sprinting;
         private Font uiFont;
 
         private void Awake()
         {
+            followCamera = FindObjectOfType<FollowCamera>();
             uiFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             if (uiFont == null) uiFont = Resources.GetBuiltinResource<Font>("Arial.ttf");
             EnsureEventSystem();
@@ -72,6 +74,12 @@ namespace Strikora.Gameplay
         {
             controlledAthlete = controller;
             ballActions = controller != null ? controller.GetComponent<AthleteBallActions>() : null;
+            if (followCamera != null) followCamera.SetTarget(controller != null ? controller.transform : null);
+            if (controller != null)
+            {
+                SimpleTeamAI ai = controller.GetComponent<SimpleTeamAI>();
+                if (ai != null) ai.enabled = false;
+            }
         }
 
         private void BuildInterface()
