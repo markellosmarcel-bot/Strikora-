@@ -8,6 +8,7 @@ using UnityEngine.SceneManagement;
 using Strikora.Gameplay;
 using Strikora.Teams;
 using Strikora.Performance;
+using Strikora.Localization;
 
 namespace Strikora.Editor
 {
@@ -43,6 +44,7 @@ namespace Strikora.Editor
             GameObject systems = new GameObject("Match Systems");
             MatchScoreboard scoreboard = systems.AddComponent<MatchScoreboard>();
             MatchClock clock = systems.AddComponent<MatchClock>();
+            systems.AddComponent<StrikoraLocalization>();
             CreateFootballGoal("North Goal", new Vector3(0f, 0f, 51f), MatchSide.Away, root.transform, scoreboard);
             CreateFootballGoal("South Goal", new Vector3(0f, 0f, -51f), MatchSide.Home, root.transform, scoreboard);
             CreateStands(root.transform, 70f, 110f);
@@ -73,6 +75,7 @@ namespace Strikora.Editor
             GameObject systems = new GameObject("Match Systems");
             MatchScoreboard scoreboard = systems.AddComponent<MatchScoreboard>();
             MatchClock clock = systems.AddComponent<MatchClock>();
+            systems.AddComponent<StrikoraLocalization>();
             CreateBasketballHoop("North Basket - Away scores", new Vector3(0f, 3.05f, 25.4f), MatchSide.Away, root.transform, scoreboard);
             CreateBasketballHoop("South Basket - Home scores", new Vector3(0f, 3.05f, -25.4f), MatchSide.Home, root.transform, scoreboard);
             CreateStands(root.transform, 34f, 62f);
