@@ -27,6 +27,7 @@ namespace Strikora.Localization
             { "match.secondperiod", new[] { "Deuxième mi-temps", "Second half", "Kipindi cha pili", "الشوط الثاني", "Segunda parte", "Segundo tempo", "Zweite Halbzeit", "Secondo tempo", "İkinci yarı", "下半场", "後半" } },
             { "match.playing", new[] { "En cours", "Playing", "Inachezwa", "جاري اللعب", "En juego", "Em jogo", "Im Spiel", "In corso", "Oynanıyor", "比赛中", "試合中" } },
             { "match.break", new[] { "Pause", "Break", "Mapumziko", "استراحة", "Descanso", "Intervalo", "Pause", "Intervallo", "Mola", "休息", "休憩" } },
+            { "match.quarter", new[] { "Quart", "Quarter", "Robo", "الربع", "Cuarto", "Quarto", "Viertel", "Quarto", "Çeyrek", "节", "クォーター" } },
             { "common.confirm", new[] { "Confirmer", "Confirm", "Thibitisha", "تأكيد", "Confirmar", "Confirmar", "Bestätigen", "Conferma", "Onayla", "确认", "確認" } },
             { "common.cancel", new[] { "Annuler", "Cancel", "Ghairi", "إلغاء", "Cancelar", "Cancelar", "Abbrechen", "Annulla", "İptal", "取消", "キャンセル" } },
             { "menu.football", new[] { "Football", "Football", "Kandanda", "كرة القدم", "Fútbol", "Futebol", "Fußball", "Calcio", "Futbol", "足球", "サッカー" } },
