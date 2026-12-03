@@ -27,12 +27,19 @@ namespace Strikora.Editor
             if (string.IsNullOrWhiteSpace(output))
                 throw new BuildFailedException("STRIKORA_BUILD_OUTPUT environment variable is required.");
 
+            bool missingArenaScene = RequiredScenes.Any(scene =>
+                !File.Exists(Path.GetFullPath(Path.Combine(Application.dataPath, "..", scene))));
+            if (missingArenaScene)
+            {
+                Debug.Log("STRIKORA CI: arena scenes missing; generating the football and basketball foundations.");
+                StrikoraArenaSceneBuilder.GenerateBoth();
+            }
+
             foreach (string scene in RequiredScenes)
             {
                 string absoluteScene = Path.GetFullPath(Path.Combine(Application.dataPath, "..", scene));
                 if (!File.Exists(absoluteScene))
-                    throw new BuildFailedException("Missing generated scene: " + scene +
-                        ". Run STRIKORA > Scenes > Generate Football and Basketball Foundations first.");
+                    throw new BuildFailedException("Arena scene generation did not create: " + scene);
             }
 
             BuildTarget target;
