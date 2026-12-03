@@ -20,6 +20,7 @@ namespace Strikora.Save
         public int matchesPlayed, wins, draws, losses;
         public List<string> unlockedItems = new List<string>();
         public List<string> ownedAthleteIds = new List<string>();
+        public List<string> freeAgentIds = new List<string>();
         public List<CareerAthleteRecord> athleteRecords = new List<CareerAthleteRecord>();
         public long lastSavedUnix;
     }
