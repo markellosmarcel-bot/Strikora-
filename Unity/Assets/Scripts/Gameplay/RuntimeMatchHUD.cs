@@ -79,8 +79,10 @@ namespace Strikora.Gameplay
 
         public void BindControlledAthlete(AthleteController controller)
         {
+            if (ballActions != null) ballActions.SetKeyboardInputEnabled(false);
             controlledAthlete = controller;
             ballActions = controller != null ? controller.GetComponent<AthleteBallActions>() : null;
+            if (ballActions != null) ballActions.SetKeyboardInputEnabled(true);
             if (followCamera != null) followCamera.SetTarget(controller != null ? controller.transform : null);
             if (controller != null)
             {
