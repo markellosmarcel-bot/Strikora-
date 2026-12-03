@@ -31,7 +31,7 @@ namespace Strikora.Settings
             Application.targetFrameRate = safeFps;
             PlayerPrefs.Save();
         }
-        public static void ApplySavedSettings()
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]\n        private static void ApplyAtStartup() { ApplySavedSettings(); }\n\n        public static void ApplySavedSettings()
         {
             AudioListener.volume = Volume;
             if (QualitySettings.names.Length > 0)
