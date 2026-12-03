@@ -97,3 +97,10 @@ The project still requires real humanoid 3D assets and animation clips, complete
 - Added MatchDurationMenu UI bridge for 10/15/30-minute pre-match buttons; it must still be wired to actual Unity scene Button/Text references.
 
 - Added Unity project bootstrap: package manifest, Unity 6.0 LTS editor baseline, generated-file ignore rules and first-import instructions. Editor/package resolution and compilation remain unverified.
+
+
+## Release tooling added — 2026-12-03
+- Added a Unity Editor readiness audit at STRIKORA/Release/Run Full Readiness Audit. It checks enabled build scenes, humanoid athlete prefabs, animation clips, environment assets, localization source labels and key packages, then writes a blocker report to BuildReports.
+- Added Unity Editor build entry points for Android APK, Windows 64-bit, macOS, Linux 64-bit and an iOS Xcode project. Builds stop when no valid scenes are configured; iOS requires macOS and Xcode.
+- Removed the unverified editor revision suffix from ProjectVersion.txt; the editor baseline remains 6000.0.65f1 and still requires local editor/package verification.
+- These tools have been committed but cannot execute or validate a Unity build from GitHub/Vercel. No build or test result is implied.
