@@ -18,7 +18,7 @@ namespace Strikora.Competition
             int nextRound = currentRound + 1;
             if (tournament.matches.Exists(m => m != null && m.round == nextRound))
             { error = "Next round already exists."; return false; }
-            current.Sort((a,b) => a.matchId.CompareTo(b.matchId));
+            current.Sort((a,b) => string.Compare(a.matchId, b.matchId, System.StringComparison.Ordinal));
             if (current.Count % 2 != 0)
             { error = "Odd number of winners; handle a bye explicitly."; return false; }
             var winners = new List<string>();
