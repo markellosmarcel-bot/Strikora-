@@ -73,7 +73,7 @@ namespace Strikora.Gameplay
         }
         public void HandlePeriodEnded()
         {
-            if(phase!=BasketballPeriodPhase.Playing)return;
+            if(phase!=BasketballPeriodPhase.Playing && phase!=BasketballPeriodPhase.Overtime)return;
             clock.PauseClock();
             if (phase == BasketballPeriodPhase.Overtime)
             {
