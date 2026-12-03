@@ -104,3 +104,11 @@ The project still requires real humanoid 3D assets and animation clips, complete
 - Added Unity Editor build entry points for Android APK, Windows 64-bit, macOS, Linux 64-bit and an iOS Xcode project. Builds stop when no valid scenes are configured; iOS requires macOS and Xcode.
 - Removed the unverified editor revision suffix from ProjectVersion.txt; the editor baseline remains 6000.0.65f1 and still requires local editor/package verification.
 - These tools have been committed but cannot execute or validate a Unity build from GitHub/Vercel. No build or test result is implied.
+
+
+## Latest source hardening — 3 December 2026
+
+- Football discipline is now tracked by team and player ID, preventing same-ID players on opposing teams from sharing yellow/red-card state. Side-aware queries are available while legacy query overloads remain.
+- Team lineup creation now rejects duplicate/empty roster IDs, handles failed humanoid prefab spawns safely, and keeps failed-to-spawn athletes on the bench rather than silently losing them. Substitutions validate the outgoing instance before replacing it.
+- Career save loading now normalizes older/malformed saves, initializes missing collections, removes duplicate/invalid IDs and orphan athlete records, clamps invalid statistics and monetary values, and preserves a versioned schema marker.
+- These are source-level changes committed to GitHub. They have not yet been compiled or exercised in Unity Editor or on physical devices.
