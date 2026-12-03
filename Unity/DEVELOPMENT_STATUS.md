@@ -130,3 +130,5 @@ The project still requires real humanoid 3D assets and animation clips, complete
 - The component finds the closest `SportsBall` within its interaction radius, applies a directional impulse through the existing ball controller, and uses optional `Pass` / `Shoot` Animator triggers only when those triggers exist.
 - Keyboard fallback: `E` pass, `F` shoot, `Q` toggle basketball mode. The profile spawner attaches this component to validated Humanoid athletes.
 - This is source-level integration only. The action buttons still need to be connected in the generated scene/HUD, and the actual feel, animations, and physics need Unity play-mode testing.
+
+- Added `AthleteActionButtonBinder.cs` to connect Unity UI buttons to pass, shoot, football mode, and basketball mode. Assign the four Button references and call `Bind()` with the active athlete's `AthleteBallActions` when the controlled player changes.
