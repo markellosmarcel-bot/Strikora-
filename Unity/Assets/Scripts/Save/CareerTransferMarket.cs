@@ -11,7 +11,17 @@ namespace Strikora.Save
             var save = CareerSaveService.Load();
             if (save.ownedAthleteIds == null) save.ownedAthleteIds = new List<string>();
             if (save.athleteRecords == null) save.athleteRecords = new List<CareerAthleteRecord>();
+            if (save.freeAgentIds == null) save.freeAgentIds = new List<string>();
             return save;
+        }
+        public static bool RegisterFreeAgent(string athleteId)
+        {
+            if (string.IsNullOrWhiteSpace(athleteId)) return false;
+            var save = LoadSafe();
+            if (save.ownedAthleteIds.Contains(athleteId) || save.freeAgentIds.Contains(athleteId)) return false;
+            save.freeAgentIds.Add(athleteId);
+            CareerSaveService.Save(save);
+            return true;
         }
         public static bool TrySign(string athleteId, int transferFee, int contractSeasons, out string error)
         {
@@ -21,9 +31,12 @@ namespace Strikora.Save
             var save = LoadSafe();
             if (save.ownedAthleteIds.Contains(athleteId))
             { error = "Player already belongs to your squad."; return false; }
+            if (!save.freeAgentIds.Contains(athleteId))
+            { error = "Player is not registered as a free agent."; return false; }
             if (save.currency < transferFee)
             { error = "Not enough virtual currency."; return false; }
             save.currency -= transferFee;
+            save.freeAgentIds.Remove(athleteId);
             save.ownedAthleteIds.Add(athleteId);
             save.athleteRecords.Add(new CareerAthleteRecord {
                 athleteId = athleteId, contractSeasonsRemaining = contractSeasons,
@@ -52,7 +65,8 @@ namespace Strikora.Save
             if (string.IsNullOrWhiteSpace(athleteId)) return false;
             var save = LoadSafe();
             if (!save.ownedAthleteIds.Remove(athleteId)) return false;
-            save.athleteRecords.RemoveAll(x => x.athleteId == athleteId);
+            save.athleteRecords.RemoveAll(x => x != null && x.athleteId == athleteId);
+            if (!save.freeAgentIds.Contains(athleteId)) save.freeAgentIds.Add(athleteId);
             CareerSaveService.Save(save);
             return true;
         }
