@@ -11,7 +11,7 @@
 - Premium entitlement gate, intentionally separate from real store billing.
 
 ## Still required to make it a playable complete game
-- Create and configure a complete Unity 6 LTS project, package manifest, scenes, prefabs, UI, audio and platform input.
+- Open and validate the Unity 6 LTS project, generate the scenes, assign production prefabs/team assets, and finish menus, audio and platform input.
 - Import original or properly licensed realistic humanoid athlete models, rigs, uniforms, stadiums/courts and animation clips.
 - Complete football and basketball simulation, advanced sport-specific AI, referee/foul detection, tactics behavior, match-end screens and polished match flow.
 - Add all translated strings and validate Arabic right-to-left layout.
@@ -129,7 +129,7 @@ The project still requires real humanoid 3D assets and animation clips, complete
 - Added `AthleteBallActions.cs` with public `Pass()`, `Shoot()`, and `SetBasketballMode(bool)` methods for mobile HUD buttons or other UI.
 - The component finds the closest `SportsBall` within its interaction radius, applies a directional impulse through the existing ball controller, and uses optional `Pass` / `Shoot` Animator triggers only when those triggers exist.
 - Keyboard fallback: `E` pass, `F` shoot, `Q` toggle basketball mode. The profile spawner attaches this component to validated Humanoid athletes.
-- This is source-level integration only. The action buttons still need to be connected in the generated scene/HUD, and the actual feel, animations, and physics need Unity play-mode testing.
+- The runtime HUD now calls these actions for the controlled athlete; the feel, animations, physics and mobile input still require Unity play-mode testing.
 
 - Added `AthleteActionButtonBinder.cs` to connect Unity UI buttons to pass, shoot, football mode, and basketball mode. Assign the four Button references and call `Bind()` with the active athlete's `AthleteBallActions` when the controlled player changes.
 
