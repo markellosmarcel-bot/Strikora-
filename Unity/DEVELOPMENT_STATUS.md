@@ -67,3 +67,9 @@ No rigged realistic human models or animation libraries have been imported; full
 - TeamSelection now rejects selecting the same club for both sides and validates club IDs.
 - LeagueTable ranking handles null entries and clamps invalid negative score/point inputs.
 - LeagueScheduleGenerator creates single- or double-round-robin schedules, including odd-sized leagues with a bye.
+
+- Career save schema now stores owned athlete IDs, individual career statistics, development points, contract duration and transfer value.
+- CareerTransferMarket supports virtual-currency signings, contract renewals and squad releases.
+- CareerAthleteDevelopment tracks appearances, goals, assists and earned development points, with career-only rating bonuses.
+- CareerSeasonService advances seasons and expires contracts that reach zero remaining seasons.
+- TournamentProgression creates knockout rounds only after every fixture has a winner and rejects duplicate or unresolved rounds.
