@@ -16,7 +16,7 @@ namespace Strikora.Gameplay
 
         public float Remaining => Mathf.Max(0f, (useBasketballPeriods ? basketballPeriods * basketballPeriodSeconds : matchDurationSeconds) - Elapsed);
 
-        public void StartClock() => IsRunning = true;
+        public void ConfigureDuration(float seconds) { matchDurationSeconds = Mathf.Max(1f, seconds); }\n        public void StartClock() => IsRunning = true;
         public void PauseClock() => IsRunning = false;
         public void ResetClock() { Elapsed = 0f; IsRunning = false; }
 
