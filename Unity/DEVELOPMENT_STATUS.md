@@ -13,7 +13,7 @@
 ## Still required to make it a playable complete game
 - Create and configure a complete Unity 6 LTS project, package manifest, scenes, prefabs, UI, audio and platform input.
 - Import original or properly licensed realistic humanoid athlete models, rigs, uniforms, stadiums/courts and animation clips.
-- Complete football and basketball simulation, sport-specific AI, fouls, referees, tactics behavior, fixtures, tournament progression and match flow.
+- Complete football and basketball simulation, advanced sport-specific AI, referee/foul detection, tactics behavior, match-end screens and polished match flow.
 - Add all translated strings and validate Arabic right-to-left layout.
 - Integrate secure online services, multiplayer and cloud saves if those modes are included.
 - Integrate Google Play Billing and Apple StoreKit with server-side receipt validation and restore purchases.
@@ -132,3 +132,15 @@ The project still requires real humanoid 3D assets and animation clips, complete
 - This is source-level integration only. The action buttons still need to be connected in the generated scene/HUD, and the actual feel, animations, and physics need Unity play-mode testing.
 
 - Added `AthleteActionButtonBinder.cs` to connect Unity UI buttons to pass, shoot, football mode, and basketball mode. Assign the four Button references and call `Bind()` with the active athlete's `AthleteBallActions` when the controlled player changes.
+
+## Runtime match interface and arena wiring — source committed 2026-12-03
+- RuntimeMatchHUD.cs builds a touch-oriented HUD at runtime: movement joystick, sprint, pass, shoot, scoreboard, clock, pause/resume and match-period continuation.
+- The pre-match panel exposes the requested 10/15/30-minute choices and hides after starting a match.
+- Generated football and basketball scenes now wire the HUD to their own scoreboards, clocks and match-flow controllers.
+- FollowCamera is attached to each generated camera and binds to the first spawned home athlete when available.
+- TeamLineup exposes its first active player, auto-spawns configured lineups and attaches lightweight ball-seeking AI to spawned athletes. The HUD disables AI on the controlled home athlete.
+- Team lineup ball targets are serialized into generated scenes; the release audit checks for the two generated arena scene files.
+- AthleteActionButtonBinder.cs and AthleteBallActions.cs provide callable pass/shoot actions for mobile UI and keyboard fallback.
+
+## Verification boundary
+All changes above are committed source code only. The Unity Editor has not been run in this environment: .unity scene files are not confirmed generated, no Humanoid character models or animation packs have been imported, and C# compilation/play-mode tests have not been executed. The runtime HUD and AI therefore remain unverified until opened and tested in Unity 6. Premium store billing and receipt verification are still not connected.
