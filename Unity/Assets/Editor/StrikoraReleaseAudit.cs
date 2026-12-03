@@ -7,6 +7,7 @@ using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
+using Strikora.Localization;
 
 namespace Strikora.Editor
 {
@@ -150,7 +151,9 @@ namespace Strikora.Editor
                 if (source.IndexOf(language, StringComparison.OrdinalIgnoreCase) < 0)
                     Errors.Add("Localization language not found in source: " + language);
             }
-            if (Errors.Count == 0) Passed.Add("Localization source contains all eleven requested language labels; translation completeness still requires review.");
+            var incomplete = StrikoraLocalization.FindIncompleteTranslations();
+            if (incomplete.Count == 0) Passed.Add("All localization table entries contain eleven language values.");
+            else foreach (string key in incomplete) Errors.Add("Localization table entry has missing language values: " + key);
         }
 
         private static void CheckPackages()
