@@ -18,6 +18,7 @@ namespace Strikora.Teams
         [SerializeField] private Transform playerRoot;
         [SerializeField] private Vector2 pitchHalfSize = new Vector2(24f, 38f);
         [SerializeField] private Transform ballTarget;
+        [SerializeField] private bool basketballMode;
 
         private readonly List<GameObject> spawned = new List<GameObject>();
         private readonly Dictionary<string, GameObject> activeById = new Dictionary<string, GameObject>();
@@ -40,10 +41,13 @@ namespace Strikora.Teams
         }
 
         public void ConfigureBallTarget(Transform target) { ballTarget = target; }
+        public void ConfigureSport(bool isBasketball) { basketballMode = isBasketball; }
 
         private void AttachBasicAI(GameObject player)
         {
             if (player == null) return;
+            AthleteBallActions actions = player.GetComponent<AthleteBallActions>();
+            if (actions != null) actions.SetBasketballMode(basketballMode);
             SimpleTeamAI ai = player.GetComponent<SimpleTeamAI>();
             if (ai == null) ai = player.AddComponent<SimpleTeamAI>();
             ai.ApplyTactics(ballTarget, player.transform, 14f, true, 0.72f);
