@@ -3,33 +3,32 @@ using System;
 
 namespace Strikora.Gameplay
 {
-    /// <summary>Match clock with configurable periods. Game clock advances only while running.</summary>
+    /// <summary>Elapsed-time match clock; duration is configured in real seconds.</summary>
     public sealed class MatchClock : MonoBehaviour
     {
-        [SerializeField] private float matchDurationSeconds = 90f * 60f;
-        [SerializeField] private bool useBasketballPeriods;
-        [SerializeField] private int basketballPeriods = 4;
-        [SerializeField] private float basketballPeriodSeconds = 10f * 60f;
+        [SerializeField, Min(1f)] private float matchDurationSeconds = 5f * 60f;
         public float Elapsed { get; private set; }
         public bool IsRunning { get; private set; }
         public event Action OnMatchEnded;
+        public event Action<float> OnTimeChanged;
+        public float Remaining => Mathf.Max(0f, matchDurationSeconds - Elapsed);
+        public float DurationSeconds => matchDurationSeconds;
 
-        public float Remaining => Mathf.Max(0f, (useBasketballPeriods ? basketballPeriods * basketballPeriodSeconds : matchDurationSeconds) - Elapsed);
-
-        public void ConfigureDuration(float seconds) { matchDurationSeconds = Mathf.Max(1f, seconds); }
-        public void StartClock() => IsRunning = true;
+        public void ConfigureDuration(float seconds)
+        {
+            matchDurationSeconds = Mathf.Max(1f, seconds);
+            Elapsed = Mathf.Min(Elapsed, matchDurationSeconds);
+            OnTimeChanged?.Invoke(Remaining);
+        }
+        public void StartClock() { if (Remaining > 0f) IsRunning = true; }
         public void PauseClock() => IsRunning = false;
-        public void ResetClock() { Elapsed = 0f; IsRunning = false; }
-
+        public void ResetClock() { Elapsed = 0f; IsRunning = false; OnTimeChanged?.Invoke(Remaining); }
         private void Update()
         {
-            if (!IsRunning || Remaining <= 0f) return;
-            Elapsed += Time.deltaTime;
-            if (Remaining <= 0f)
-            {
-                IsRunning = false;
-                OnMatchEnded?.Invoke();
-            }
+            if (!IsRunning) return;
+            Elapsed = Mathf.Min(matchDurationSeconds, Elapsed + Time.deltaTime);
+            OnTimeChanged?.Invoke(Remaining);
+            if (Remaining <= 0f) { IsRunning = false; OnMatchEnded?.Invoke(); }
         }
     }
 }
