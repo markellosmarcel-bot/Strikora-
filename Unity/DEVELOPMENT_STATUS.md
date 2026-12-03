@@ -95,3 +95,5 @@ No rigged realistic human models or animation libraries have been imported; full
 The project still requires real humanoid 3D assets and animation clips, complete assembled football/basketball scenes and UI, full localization tables, multiplayer/cloud backend, live Apple/Google billing with server receipt verification, Unity compilation, native platform builds, device QA, signing and store review. A Vercel web preview does not satisfy any native Unity build or gameplay QA requirement.
 
 - Added MatchDurationMenu UI bridge for 10/15/30-minute pre-match buttons; it must still be wired to actual Unity scene Button/Text references.
+
+- Added Unity project bootstrap: package manifest, Unity 6.0 LTS editor baseline, generated-file ignore rules and first-import instructions. Editor/package resolution and compilation remain unverified.
