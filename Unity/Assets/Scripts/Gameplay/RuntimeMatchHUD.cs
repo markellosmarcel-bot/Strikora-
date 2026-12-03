@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using Strikora.Input;
+using Strikora.Teams;
 
 namespace Strikora.Gameplay
 {
@@ -17,6 +18,7 @@ namespace Strikora.Gameplay
         [SerializeField] private MatchFlowController footballFlow;
         [SerializeField] private BasketballMatchFlowController basketballFlow;
         [SerializeField] private bool basketballMode;
+        [SerializeField] private TeamLineup homeLineup;
 
         private Text scoreText;
         private Text clockText;
@@ -54,9 +56,16 @@ namespace Strikora.Gameplay
 
         private void Update()
         {
+            if (controlledAthlete == null && homeLineup != null)
+            {
+                GameObject firstPlayer = homeLineup.GetFirstActivePlayer();
+                if (firstPlayer != null) BindControlledAthlete(firstPlayer.GetComponent<AthleteController>());
+            }
             if (controlledAthlete != null && joystick != null)
                 controlledAthlete.Move(joystick.Value, sprinting);
         }
+
+        public void SetHomeLineup(TeamLineup lineup) { homeLineup = lineup; }
 
         public void BindControlledAthlete(AthleteController controller)
         {
