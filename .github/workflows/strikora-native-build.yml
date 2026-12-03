@@ -26,6 +26,8 @@ jobs:
         uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
           STRIKORA_BUILD_TARGET: ${{ inputs.target }}
           STRIKORA_BUILD_OUTPUT: ${{ inputs.target == 'android-apk' && 'Builds/Android/STRIKORA.apk' || inputs.target == 'android-aab' && 'Builds/Android/STRIKORA.aab' || inputs.target == 'windows' && 'Builds/Windows/STRIKORA.exe' || inputs.target == 'linux' && 'Builds/Linux/STRIKORA.x86_64' || inputs.target == 'macos' && 'Builds/macOS/STRIKORA.app' || 'Builds/iOS/STRIKORA-Xcode' }}
         with:
