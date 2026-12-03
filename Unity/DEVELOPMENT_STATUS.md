@@ -23,3 +23,16 @@
 This repository contains source foundations, not a finished playable game. No Unity compilation, native APK/AAB, iOS IPA or desktop installer has been built or signed. No gameplay QA, device performance test, payment verification or store review has been completed. Vercel hosts the separate web preview; it does not compile Unity native games.
 
 Do not promise zero crashes, no lag, working Premium purchases, multiplayer, or earnings before the relevant systems are implemented and tested.
+
+
+## Additional foundations added 2026-12-03
+- Team lineup now tracks active roster IDs and bench IDs and supports validated field/bench swaps for substitutions.
+- SubstitutionManager records player changes and enforces a configurable maximum count.
+- LeagueTable calculates standings and deterministic tiebreak order.
+- TournamentFixture validates knockout fixtures and records decisive results.
+- BasketballShotClock provides possession countdown, violation event and offensive-rebound reset.
+- PlayerCareerSave and CareerSaveService provide a local JSON save foundation.
+- PremiumEntitlement defines the data contract for a server-verified store entitlement; it is not a live store integration.
+
+## Release gate remains closed
+No rigged realistic human models or animation libraries have been imported; full production football and basketball scenes are not assembled; the Unity project has not been compiled; no Android/iOS/desktop native package has been generated; store billing is not connected; and no device QA has been performed. Vercel deployments host the web project only and do not certify or compile the Unity game.
