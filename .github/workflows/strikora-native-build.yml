@@ -1,0 +1,45 @@
+name: STRIKORA native build
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Build target
+        required: true
+        type: choice
+        options:
+          - android-apk
+          - android-aab
+          - windows
+          - linux
+          - macos
+          - ios
+
+jobs:
+  build:
+    runs-on: ${{ (inputs.target == 'macos' || inputs.target == 'ios') && 'macos-latest' || 'ubuntu-latest' }}
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Build STRIKORA in Unity
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          STRIKORA_BUILD_TARGET: ${{ inputs.target }}
+          STRIKORA_BUILD_OUTPUT: ${{ inputs.target == 'android-apk' && 'Builds/Android/STRIKORA.apk' || inputs.target == 'android-aab' && 'Builds/Android/STRIKORA.aab' || inputs.target == 'windows' && 'Builds/Windows/STRIKORA.exe' || inputs.target == 'linux' && 'Builds/Linux/STRIKORA.x86_64' || inputs.target == 'macos' && 'Builds/macOS/STRIKORA.app' || 'Builds/iOS/STRIKORA-Xcode' }}
+        with:
+          projectPath: Unity
+          unityVersion: 6000.0.65f1
+          targetPlatform: ${{ inputs.target == 'android-apk' && 'Android' || inputs.target == 'android-aab' && 'Android' || inputs.target == 'windows' && 'StandaloneWindows64' || inputs.target == 'linux' && 'StandaloneLinux64' || inputs.target == 'macos' && 'StandaloneOSX' || 'iOS' }}
+          buildMethod: Strikora.Editor.StrikoraBuildAutomation.BuildFromCI
+          buildPath: Builds/CI
+          allowDirtyBuild: true
+
+      - name: Upload native build
+        uses: actions/upload-artifact@v4
+        with:
+          name: STRIKORA-${{ inputs.target }}
+          path: Unity/Builds/**
+          if-no-files-found: error
+          retention-days: 14
