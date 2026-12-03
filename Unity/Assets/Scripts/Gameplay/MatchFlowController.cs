@@ -5,7 +5,7 @@ namespace Strikora.Gameplay
 {
     public enum MatchPhase { PreMatch, FirstPeriod, HalfTime, SecondPeriod, ExtraTime, Finished, Paused }
 
-    /// <summary>Controls a simple two-half match lifecycle. Attach to the same object as MatchClock.</summary>
+    /// <summary>Controls a two-half football match lifecycle using MatchClock.</summary>
     [RequireComponent(typeof(MatchClock))]
     public sealed class MatchFlowController : MonoBehaviour
     {
@@ -15,17 +15,25 @@ namespace Strikora.Gameplay
         private MatchClock clock;
         private MatchPhase phase = MatchPhase.PreMatch;
         private MatchPhase phaseBeforePause;
-        private float phaseElapsed;
 
         public MatchPhase Phase => phase;
-        public float PhaseElapsed => phaseElapsed;
         public event Action<MatchPhase> OnPhaseChanged;
 
-        private void Awake() { clock = GetComponent<MatchClock>(); }
+        private void Awake()
+        {
+            clock = GetComponent<MatchClock>();
+            clock.OnMatchEnded += HandleClockEnded;
+            clock.ConfigureDuration(halfDurationSeconds);
+        }
+        private void OnDestroy()
+        {
+            if (clock != null) clock.OnMatchEnded -= HandleClockEnded;
+        }
         public void StartMatch()
         {
             if (phase != MatchPhase.PreMatch) return;
-            phaseElapsed = 0f;
+            clock.ConfigureDuration(halfDurationSeconds);
+            clock.ResetClock();
             SetPhase(MatchPhase.FirstPeriod);
             clock.StartClock();
         }
@@ -45,29 +53,25 @@ namespace Strikora.Gameplay
         public void ContinueAfterHalfTime()
         {
             if (phase != MatchPhase.HalfTime) return;
-            phaseElapsed = 0f;
+            clock.ConfigureDuration(halfDurationSeconds);
+            clock.ResetClock();
             SetPhase(MatchPhase.SecondPeriod);
             clock.StartClock();
         }
         public void StartExtraTime()
         {
             if (!allowExtraTime || phase != MatchPhase.Finished) return;
-            phaseElapsed = 0f;
+            clock.ConfigureDuration(extraTimeDurationSeconds);
+            clock.ResetClock();
             SetPhase(MatchPhase.ExtraTime);
             clock.StartClock();
         }
-        public void FinishExtraTime()
-        {
-            if (phase != MatchPhase.ExtraTime) return;
-            clock.PauseClock();
-            SetPhase(MatchPhase.Finished);
-        }
-        /// <summary>Call from the match clock's OnMatchEnded event.</summary>
         public void HandleClockEnded()
         {
             if (phase == MatchPhase.FirstPeriod)
             {
                 clock.PauseClock();
+                clock.ResetClock();
                 SetPhase(MatchPhase.HalfTime);
             }
             else if (phase == MatchPhase.SecondPeriod || phase == MatchPhase.ExtraTime)
