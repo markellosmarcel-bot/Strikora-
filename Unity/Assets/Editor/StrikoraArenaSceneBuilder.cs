@@ -112,6 +112,7 @@ namespace Strikora.Editor
             camera.nearClipPlane = 0.1f;
             camera.farClipPlane = 250f;
             cameraObject.AddComponent<AudioListener>();
+            cameraObject.AddComponent<FollowCamera>();
             cameraObject.transform.position = position;
             cameraObject.transform.rotation = Quaternion.Euler(rotation);
         }
