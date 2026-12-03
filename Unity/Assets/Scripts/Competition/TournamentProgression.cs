@@ -22,6 +22,7 @@ namespace Strikora.Competition
             current.Sort((a,b) => string.Compare(a.matchId, b.matchId, StringComparison.Ordinal));
             var winners = new List<string>();
             foreach (var match in current) winners.Add(match.winnerClubId);
+            if (winners.Count == 1) { error = "Tournament champion is already decided."; return false; }
             // Deterministic bye: the first winner in seeded match order advances automatically.
             string byeWinner = null;
             if (winners.Count % 2 != 0) { byeWinner = winners[0]; winners.RemoveAt(0); }
