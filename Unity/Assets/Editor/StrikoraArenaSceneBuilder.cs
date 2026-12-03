@@ -82,7 +82,7 @@ namespace Strikora.Editor
             SetObjectReference(basketballHud, "scoreboard", scoreboard);
             SetObjectReference(basketballHud, "clock", clock);
             SetObjectReference(basketballHud, "basketballFlow", flow);
-            SetReference(basketballHud, "basketballMode", 1);
+            SetBoolReference(basketballHud, "basketballMode", true);
             systems.AddComponent<PerformanceManager>();
             CreateBall(new Vector3(0f, 1.2f, 0f), systems.transform, "Basketball");
             CreateTeamAnchor("Home Five - Assign TeamLineup asset", new Vector3(0f, 0f, -20f), root.transform);
@@ -235,6 +235,16 @@ namespace Strikora.Editor
             SerializedProperty property = data.FindProperty(propertyName);
             if (property != null && property.propertyType == SerializedPropertyType.Enum)
                 property.enumValueIndex = enumValue;
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+
+        private static void SetBoolReference(Object target, string propertyName, bool value)
+        {
+            SerializedObject data = new SerializedObject(target);
+            SerializedProperty property = data.FindProperty(propertyName);
+            if (property != null && property.propertyType == SerializedPropertyType.Boolean)
+                property.boolValue = value;
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 
