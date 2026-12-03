@@ -112,3 +112,13 @@ The project still requires real humanoid 3D assets and animation clips, complete
 - Team lineup creation now rejects duplicate/empty roster IDs, handles failed humanoid prefab spawns safely, and keeps failed-to-spawn athletes on the bench rather than silently losing them. Substitutions validate the outgoing instance before replacing it.
 - Career save loading now normalizes older/malformed saves, initializes missing collections, removes duplicate/invalid IDs and orphan athlete records, clamps invalid statistics and monetary values, and preserves a versioned schema marker.
 - These are source-level changes committed to GitHub. They have not yet been compiled or exercised in Unity Editor or on physical devices.
+
+
+## Arena foundations and scoring — 3 December 2026
+
+- Added `StrikoraArenaSceneBuilder.cs`, an Editor command that generates separate editable football and basketball arena foundations with pitch/court geometry, lighting, camera, match systems, ball, team-lineup anchors, and goal/hoop scoring triggers.
+- Added `GoalScoringTrigger.cs`; football goals award points to the configured side through the match scoreboard.
+- Updated `BasketballHoop.cs` to award points through the scoreboard only when the ball enters the hoop trigger while descending.
+- Updated the legacy training bootstrap to reject missing or invalid Humanoid prefabs. Capsule placeholder athletes are no longer generated.
+- The scene generator registers its scenes as disabled Build Settings entries. Human 3D assets, full HUD, player/team assignments, touch controls, AI/possession wiring, compilation and device tests remain release blockers.
+- The Editor menu must be run in Unity to create the actual `.unity` files. The source code has been committed; no generated scene or native binary is claimed in this GitHub-only workflow.
