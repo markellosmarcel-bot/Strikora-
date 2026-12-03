@@ -36,3 +36,8 @@ Do not promise zero crashes, no lag, working Premium purchases, multiplayer, or 
 
 ## Release gate remains closed
 No rigged realistic human models or animation libraries have been imported; full production football and basketball scenes are not assembled; the Unity project has not been compiled; no Android/iOS/desktop native package has been generated; store billing is not connected; and no device QA has been performed. Vercel deployments host the web project only and do not certify or compile the Unity game.
+
+- MatchFlowController now coordinates first half, half-time, second half, pause/resume and optional extra time through MatchClock.
+- MatchClock exposes a configurable duration for period-based football flow.
+- BasketballScoring provides validated 1/2/3-point scoring calls through MatchScoreboard.
+- StrikoraLocalization includes starter UI labels in all eleven requested languages, saves language choice locally and exposes Arabic RTL state.
