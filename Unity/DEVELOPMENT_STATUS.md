@@ -82,3 +82,14 @@ No rigged realistic human models or animation libraries have been imported; full
 - BasketballMatchFlowController supports repeated five-minute overtime periods when regulation or overtime ends tied, provided a MatchScoreboard is assigned in the Inspector.
 - Career save schema includes free-agent IDs. CareerTransferMarket requires players to be registered before signing and returns released players to free agency; expired contracts also enter free agency.
 - These additions are source-level only and have not been compiled or exercised in Unity.
+
+
+## Consolidated development pass — 2026-12-03
+- Knockout progression now supports a deterministic bye for an odd number of advancing clubs and stops once one champion remains.
+- Added group-stage round-robin schedule generation with validation against duplicate clubs/groups.
+- Added group result recording with duplicate-result protection and standings ordered by points, goal difference and goals scored.
+- Added online services/Premium integration contract and consolidated release handoff documentation.
+- These additions are source-level only; they have not been compiled or tested in Unity.
+
+## Remaining hard blockers
+The project still requires real humanoid 3D assets and animation clips, complete assembled football/basketball scenes and UI, full localization tables, multiplayer/cloud backend, live Apple/Google billing with server receipt verification, Unity compilation, native platform builds, device QA, signing and store review. A Vercel web preview does not satisfy any native Unity build or gameplay QA requirement.
