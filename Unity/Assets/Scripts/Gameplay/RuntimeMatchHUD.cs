@@ -24,6 +24,7 @@ namespace Strikora.Gameplay
         private Text clockText;
         private Text phaseText;
         private Text selectionText;
+        private GameObject preMatchGroup;
         private VirtualJoystick joystick;
         private AthleteController controlledAthlete;
         private AthleteBallActions ballActions;
@@ -94,13 +95,19 @@ namespace Strikora.Gameplay
                 new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -150f),
                 new Vector2(500f, 48f), 22, TextAnchor.MiddleCenter);
 
-            selectionText = CreateText(canvasObject.transform, "Duration", "MATCH LENGTH",
+            preMatchGroup = new GameObject("Pre-Match Selection", typeof(RectTransform));
+            preMatchGroup.transform.SetParent(canvasObject.transform, false);
+            RectTransform preMatchRect = preMatchGroup.GetComponent<RectTransform>();
+            preMatchRect.anchorMin = preMatchRect.anchorMax = new Vector2(0.5f, 0.5f);
+            preMatchRect.anchoredPosition = Vector2.zero;
+            preMatchRect.sizeDelta = new Vector2(620f, 260f);
+            selectionText = CreateText(preMatchGroup.transform, "Duration", "MATCH LENGTH",
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 100f),
                 new Vector2(500f, 50f), 24, TextAnchor.MiddleCenter);
-            CreateButton(canvasObject.transform, "10 MIN", new Vector2(-170f, 42f), new Vector2(140f, 64f), () => SelectDuration(10));
-            CreateButton(canvasObject.transform, "15 MIN", new Vector2(0f, 42f), new Vector2(140f, 64f), () => SelectDuration(15));
-            CreateButton(canvasObject.transform, "30 MIN", new Vector2(170f, 42f), new Vector2(140f, 64f), () => SelectDuration(30));
-            CreateButton(canvasObject.transform, "START", new Vector2(0f, -42f), new Vector2(220f, 72f), StartMatch);
+            CreateButton(preMatchGroup.transform, "10 MIN", new Vector2(-170f, 42f), new Vector2(140f, 64f), () => SelectDuration(10));
+            CreateButton(preMatchGroup.transform, "15 MIN", new Vector2(0f, 42f), new Vector2(140f, 64f), () => SelectDuration(15));
+            CreateButton(preMatchGroup.transform, "30 MIN", new Vector2(170f, 42f), new Vector2(140f, 64f), () => SelectDuration(30));
+            CreateButton(preMatchGroup.transform, "START", new Vector2(0f, -42f), new Vector2(220f, 72f), StartMatch);
 
             CreateButton(canvasObject.transform, "PAUSE", new Vector2(830f, -80f), new Vector2(150f, 62f), PauseMatch,
                 new Vector2(1f, 1f), new Vector2(1f, 1f));
@@ -210,6 +217,7 @@ namespace Strikora.Gameplay
         {
             if (basketballMode && basketballFlow != null) basketballFlow.StartMatch();
             else if (!basketballMode && footballFlow != null) footballFlow.StartMatch();
+            if (preMatchGroup != null) preMatchGroup.SetActive(false);
         }
 
         private void PauseMatch()
