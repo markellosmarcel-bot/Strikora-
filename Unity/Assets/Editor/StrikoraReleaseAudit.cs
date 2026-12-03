@@ -28,7 +28,6 @@ namespace Strikora.Editor
             Warnings.Clear();
             Passed.Clear();
 
-            CheckFolder("Assets/Scenes", "Legacy scene folder");
             CheckFolder("Assets/STRIKORA/Scenes", "Generated STRIKORA arena scene folder");
             CheckArenaSceneFiles();
             CheckFolder("Assets/Characters", "Character asset folder");
