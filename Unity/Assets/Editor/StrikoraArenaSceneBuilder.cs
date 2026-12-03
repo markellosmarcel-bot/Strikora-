@@ -54,9 +54,9 @@ namespace Strikora.Editor
             SportsBall footballBall = CreateBall(new Vector3(0f, 1f, 0f), systems.transform, "Football");
             TeamLineup homeLineup = CreateTeamAnchor("Home Team - Assign TeamLineup asset", new Vector3(0f, 0f, -43f), root.transform);
             SetObjectReference(footballHud, "homeLineup", homeLineup);
-            homeLineup.ConfigureBallTarget(footballBall.transform);
+            SetObjectReference(homeLineup, "ballTarget", footballBall.transform);
             TeamLineup awayLineup = CreateTeamAnchor("Away Team - Assign TeamLineup asset", new Vector3(0f, 0f, 43f), root.transform);
-            awayLineup.ConfigureBallTarget(footballBall.transform);
+            SetObjectReference(awayLineup, "ballTarget", footballBall.transform);
             systems.AddComponent<FootballMatchRules>();
             systems.AddComponent<PerformanceManager>();
             return SaveScene(scene, "STRIKORA_Football.unity");
@@ -88,9 +88,9 @@ namespace Strikora.Editor
             SportsBall basketballBall = CreateBall(new Vector3(0f, 1.2f, 0f), systems.transform, "Basketball");
             TeamLineup homeLineup = CreateTeamAnchor("Home Five - Assign TeamLineup asset", new Vector3(0f, 0f, -20f), root.transform);
             SetObjectReference(basketballHud, "homeLineup", homeLineup);
-            homeLineup.ConfigureBallTarget(basketballBall.transform);
+            SetObjectReference(homeLineup, "ballTarget", basketballBall.transform);
             TeamLineup awayLineup = CreateTeamAnchor("Away Five - Assign TeamLineup asset", new Vector3(0f, 0f, 20f), root.transform);
-            awayLineup.ConfigureBallTarget(basketballBall.transform);
+            SetObjectReference(awayLineup, "ballTarget", basketballBall.transform);
             systems.AddComponent<PerformanceManager>();
             return SaveScene(scene, "STRIKORA_Basketball.unity");
         }
