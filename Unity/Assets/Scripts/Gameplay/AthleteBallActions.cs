@@ -20,6 +20,7 @@ namespace Strikora.Gameplay
 
         private float nextActionTime;
         private Animator athleteAnimator;
+        private bool keyboardInputEnabled;
 
         private void Awake()
         {
@@ -28,11 +29,14 @@ namespace Strikora.Gameplay
 
         private void Update()
         {
-            // Keyboard fallback for desktop builds. Mobile HUD can call the public methods.
+            // Only the HUD-bound athlete reads keyboard input; all other athletes may be AI-controlled.
+            if (!keyboardInputEnabled) return;
             if (Input.GetKeyDown(KeyCode.E)) Pass();
             if (Input.GetKeyDown(KeyCode.F)) Shoot();
             if (Input.GetKeyDown(KeyCode.Q)) SetBasketballMode(!basketballMode);
         }
+
+        public void SetKeyboardInputEnabled(bool enabled) { keyboardInputEnabled = enabled; }
 
         public void SetBasketballMode(bool enabled)
         {
