@@ -16,8 +16,7 @@ This is project scaffolding, not evidence of a successful Unity import or build.
 
 ## Manual native build workflow
 GitHub Actions now contains `.github/workflows/strikora-native-build.yml` with Android APK/AAB, Windows, Linux, macOS and iOS targets. Before using it:
-1. Generate the two arena scenes in a compatible Unity 6 Editor using STRIKORA > Scenes > Generate Football and Basketball Foundations.
-2. Add a GitHub Actions repository secret named `UNITY_LICENSE` containing the Unity license file contents accepted by GameCI.
-3. Open Actions > STRIKORA native build > Run workflow and select one target.
-4. Download the resulting artifact and test it on the corresponding device/OS.
-The workflow is source-only automation and has not been run. It cannot bypass missing scenes, licensed art assets, Unity licensing, platform modules, signing or device QA. iOS output is an Xcode project and still requires macOS/Xcode signing and archive steps.
+1. Add a GitHub Actions repository secret named `UNITY_LICENSE` containing the Unity license file contents accepted by GameCI.
+2. Open Actions > STRIKORA native build > Run workflow and select one target. The build method generates the two basic arena scenes automatically if they are absent.
+3. Download the resulting artifact and test it on the corresponding device/OS.
+The workflow is source-only automation and has not been run. Automatic scene generation creates only the arena/HUD/system foundations; it does not create licensed human athletes, team rosters or production animation assets. Unity licensing, platform modules, signing and device QA are still required. iOS output is an Xcode project and still requires macOS/Xcode signing and archive steps.
