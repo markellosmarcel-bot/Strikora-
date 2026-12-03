@@ -46,6 +46,9 @@ namespace Strikora.Gameplay
             if (instance.GetComponent<AthleteController>() == null)
                 instance.AddComponent<AthleteController>();
 
+            if (instance.GetComponent<AthleteBallActions>() == null)
+                instance.AddComponent<AthleteBallActions>();
+
             return instance;
         }
     }
