@@ -1,0 +1,39 @@
+name: STRIKORA cloud preflight
+
+on:
+  push:
+    paths:
+      - "Unity/**"
+      - ".github/workflows/**"
+      - ".github/scripts/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    name: Validate cloud build readiness
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout STRIKORA
+        uses: actions/checkout@v4
+
+      - name: Check project structure and build entry point
+        run: python3 .github/scripts/strikora_preflight.py
+
+      - name: Report Unity license secret presence
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        run: |
+          if [ -n "$UNITY_LICENSE" ]; then
+            echo "UNITY_LICENSE secret is configured."
+          else
+            echo "::warning::UNITY_LICENSE is not configured. Native Unity builds cannot start until a valid license is added in repository Actions secrets."
+          fi
+
+      - name: Explain build limitation
+        run: |
+          echo "This workflow checks repository readiness only."
+          echo "It does not compile Unity, create APK/AAB files, or test devices."
+          echo "Use the STRIKORA native build workflow after Unity licensing is configured."
