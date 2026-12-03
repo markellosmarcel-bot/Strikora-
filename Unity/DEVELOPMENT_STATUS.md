@@ -47,3 +47,6 @@ No rigged realistic human models or animation libraries have been imported; full
 - BasketballPossession coordinates team possession, turnovers, offensive rebounds and shot-clock violations.
 - BasketballShotClock now resets to 14 seconds on an offensive rebound and emits remaining-time updates.
 - SubstitutionManager now tracks the five-substitution limit and three substitution windows; half-time can be opened without consuming a window.
+
+- CareerProgressionService records completed match outcomes, non-negative in-game rewards and unique unlocks in the local career save.
+- StrikoraGameSettings persists volume, quality and target frame rate and applies saved values before the first scene.
