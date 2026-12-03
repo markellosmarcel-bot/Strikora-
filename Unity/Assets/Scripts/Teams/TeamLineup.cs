@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Strikora.Gameplay;
 
 namespace Strikora.Teams
 {
@@ -16,6 +17,7 @@ namespace Strikora.Teams
         [SerializeField] private FormationDefinition formation;
         [SerializeField] private Transform playerRoot;
         [SerializeField] private Vector2 pitchHalfSize = new Vector2(24f, 38f);
+        [SerializeField] private Transform ballTarget;
 
         private readonly List<GameObject> spawned = new List<GameObject>();
         private readonly Dictionary<string, GameObject> activeById = new Dictionary<string, GameObject>();
@@ -35,6 +37,16 @@ namespace Strikora.Teams
         {
             team = value;
             formation = shape;
+        }
+
+        public void ConfigureBallTarget(Transform target) { ballTarget = target; }
+
+        private void AttachBasicAI(GameObject player)
+        {
+            if (player == null) return;
+            SimpleTeamAI ai = player.GetComponent<SimpleTeamAI>();
+            if (ai == null) ai = player.AddComponent<SimpleTeamAI>();
+            ai.ApplyTactics(ballTarget, player.transform, 14f, true, 0.72f);
         }
 
         public void Clear()
@@ -89,6 +101,7 @@ namespace Strikora.Teams
                 }
 
                 player.transform.SetParent(parent, true);
+                AttachBasicAI(player);
                 spawned.Add(player);
                 activeById.Add(id, player);
             }
