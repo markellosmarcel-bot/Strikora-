@@ -295,15 +295,42 @@ namespace Strikora.Gameplay
 
         private void RefreshFootballPhase(MatchPhase phase)
         {
-            if (phaseText != null) phaseText.text = phase.ToString().ToUpperInvariant();
+            if (phaseText == null) return;
+            string key;
+            switch (phase)
+            {
+                case MatchPhase.PreMatch: key = "match.prematch"; break;
+                case MatchPhase.FirstPeriod: key = "match.firstperiod"; break;
+                case MatchPhase.HalfTime: key = "match.halftime"; break;
+                case MatchPhase.SecondPeriod: key = "match.secondperiod"; break;
+                case MatchPhase.ExtraTime: key = "match.overtime"; break;
+                case MatchPhase.Paused: key = "match.pause"; break;
+                case MatchPhase.Finished: key = "match.finished"; break;
+                default: key = "match.prematch"; break;
+            }
+            phaseText.text = Localize(key, phase.ToString());
         }
 
         private void RefreshBasketballPhase(BasketballPeriodPhase phase)
         {
-            if (phaseText != null)
-                phaseText.text = phase == BasketballPeriodPhase.Playing
-                    ? "QUARTER " + basketballFlow.CurrentPeriod + " / " + basketballFlow.TotalPeriods
-                    : phase.ToString().ToUpperInvariant();
+            if (phaseText == null) return;
+            if (phase == BasketballPeriodPhase.Playing)
+                phaseText.text = Localize("match.quarter", "QUARTER") + " " +
+                    basketballFlow.CurrentPeriod + " / " + basketballFlow.TotalPeriods;
+            else
+            {
+                string key;
+                switch (phase)
+                {
+                    case BasketballPeriodPhase.PreMatch: key = "match.prematch"; break;
+                    case BasketballPeriodPhase.Break: key = "match.break"; break;
+                    case BasketballPeriodPhase.Overtime: key = "match.overtime"; break;
+                    case BasketballPeriodPhase.Paused: key = "match.pause"; break;
+                    case BasketballPeriodPhase.Finished: key = "match.finished"; break;
+                    default: key = "match.prematch"; break;
+                }
+                phaseText.text = Localize(key, phase.ToString());
+            }
         }
 
         private void RefreshPhase()
