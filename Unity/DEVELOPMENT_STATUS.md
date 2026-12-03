@@ -78,3 +78,7 @@ No rigged realistic human models or animation libraries have been imported; full
 - CupBracketSaveService persists cup bracket state locally in PlayerPrefs.
 - CompetitionSeason records league results for registered clubs and exposes a ranked table.
 - Competition UI, fixture duplicate prevention, cloud synchronization, and live online multiplayer transport are not implemented yet.
+
+- BasketballMatchFlowController supports repeated five-minute overtime periods when regulation or overtime ends tied, provided a MatchScoreboard is assigned in the Inspector.
+- Career save schema includes free-agent IDs. CareerTransferMarket requires players to be registered before signing and returns released players to free agency; expired contracts also enter free agency.
+- These additions are source-level only and have not been compiled or exercised in Unity.
