@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using Strikora.Input;
 using Strikora.Teams;
+using Strikora.Localization;
 
 namespace Strikora.Gameplay
 {
@@ -31,6 +32,7 @@ namespace Strikora.Gameplay
         private FollowCamera followCamera;
         private bool sprinting;
         private Font uiFont;
+        private StrikoraLocalization localization;
 
         private void Awake()
         {
@@ -38,6 +40,11 @@ namespace Strikora.Gameplay
             uiFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             if (uiFont == null) uiFont = Resources.GetBuiltinResource<Font>("Arial.ttf");
             EnsureEventSystem();
+        }
+
+        private void Start()
+        {
+            localization = FindObjectOfType<StrikoraLocalization>();
             BuildInterface();
             if (scoreboard != null) scoreboard.OnScoreChanged += RefreshScore;
             if (clock != null) clock.OnTimeChanged += RefreshClock;
@@ -109,7 +116,7 @@ namespace Strikora.Gameplay
             preMatchRect.anchorMin = preMatchRect.anchorMax = new Vector2(0.5f, 0.5f);
             preMatchRect.anchoredPosition = Vector2.zero;
             preMatchRect.sizeDelta = new Vector2(620f, 260f);
-            selectionText = CreateText(preMatchGroup.transform, "Duration", "MATCH LENGTH",
+            selectionText = CreateText(preMatchGroup.transform, "Duration", Localize("match.length", "MATCH LENGTH"),
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 100f),
                 new Vector2(500f, 50f), 24, TextAnchor.MiddleCenter);
             CreateButton(preMatchGroup.transform, "10 MIN", new Vector2(-170f, 42f), new Vector2(140f, 64f), () => SelectDuration(10));
@@ -172,7 +179,7 @@ namespace Strikora.Gameplay
             Button button = buttonObject.GetComponent<Button>();
             button.targetGraphic = image;
             button.onClick.AddListener(action);
-            Text label = CreateText(buttonObject.transform, "Label", caption, Vector2.zero, Vector2.one,
+            Text label = CreateText(buttonObject.transform, "Label", LocalizeButton(caption), Vector2.zero, Vector2.one,
                 Vector2.zero, Vector2.zero, 22, TextAnchor.MiddleCenter);
             RectTransform labelRect = label.GetComponent<RectTransform>();
             labelRect.offsetMin = Vector2.zero;
@@ -217,7 +224,7 @@ namespace Strikora.Gameplay
             if (changed || (footballFlow == null && basketballFlow == null))
             {
                 MatchDurationSettings.Select(minutes);
-                if (selectionText != null) selectionText.text = "MATCH LENGTH: " + minutes + " MIN";
+                if (selectionText != null) selectionText.text = Localize("match.length", "MATCH LENGTH") + ": " + minutes + " MIN";
             }
         }
 
@@ -250,9 +257,33 @@ namespace Strikora.Gameplay
         private void Shoot() { if (ballActions != null) ballActions.Shoot(); }
         private void ToggleSprint() { sprinting = !sprinting; }
 
+
+        private string Localize(string key, string fallback)
+        {
+            return localization != null ? localization.Get(key) : fallback;
+        }
+
+        private string LocalizeButton(string caption)
+        {
+            switch (caption)
+            {
+                case "10 MIN": return Localize("match.minutes10", caption);
+                case "15 MIN": return Localize("match.minutes15", caption);
+                case "30 MIN": return Localize("match.minutes30", caption);
+                case "START": return Localize("match.start", caption);
+                case "PAUSE": return Localize("match.pause", caption);
+                case "RESUME": return Localize("match.resume", caption);
+                case "CONTINUE": return Localize("match.continue", caption);
+                case "PASS": return Localize("match.pass", caption);
+                case "SHOOT": return Localize("match.shoot", caption);
+                case "SPRINT": return Localize("match.sprint", caption);
+                default: return caption;
+            }
+        }
+
         private void RefreshScore(int home, int away)
         {
-            if (scoreText != null) scoreText.text = "HOME  " + home + "  -  " + away + "  AWAY";
+            if (scoreText != null) scoreText.text = Localize("match.home", "HOME") + "  " + home + "  -  " + away + "  " + Localize("match.away", "AWAY");
         }
 
         private void RefreshClock(float seconds)
