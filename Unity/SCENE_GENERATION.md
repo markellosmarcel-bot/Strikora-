@@ -29,10 +29,9 @@ These are editable scene foundations, not completed production scenes. They deli
 1. Import licensed production-quality human athlete models with valid Humanoid Avatars, skeletons, skinning and animation clips.
 2. Create and assign AthleteProfile assets, team rosters, TeamDefinition and FormationDefinition assets to each TeamLineup anchor.
 3. Assign the correct sport-specific kits, materials, animation controllers and player attributes.
-4. Assign the home and away TeamDefinition and FormationDefinition assets to each TeamLineup anchor; import valid Humanoid player prefabs first.
-5. Connect team tactics, possession, referee/foul logic, statistics, match end screens, audio, replays and robust player switching.
-6. Add the finished scenes to Build Settings only after all team assets and production art are configured.
-7. Run the Unity Editor release audit, compile, play-mode tests, performance profiling and device tests.
+4. Connect advanced team tactics, possession, referee/foul logic, statistics, match-end screens, audio, replays and robust player switching.
+5. Add the finished scenes to Build Settings only after all team assets and production art are configured.
+6. Run the Unity Editor release audit, compile, play-mode tests, performance profiling and device tests.
 
 The generator adds the new scenes to Build Settings as **disabled** entries so an incomplete foundation cannot accidentally be shipped as a finished game.
 
