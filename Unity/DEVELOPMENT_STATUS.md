@@ -73,3 +73,8 @@ No rigged realistic human models or animation libraries have been imported; full
 - CareerAthleteDevelopment tracks appearances, goals, assists and earned development points, with career-only rating bonuses.
 - CareerSeasonService advances seasons and expires contracts that reach zero remaining seasons.
 - TournamentProgression creates knockout rounds only after every fixture has a winner and rejects duplicate or unresolved rounds.
+
+- CupBracketGenerator builds knockout brackets for arbitrary entrant counts and assigns automatic byes; played ties require a decisive score.
+- CupBracketSaveService persists cup bracket state locally in PlayerPrefs.
+- CompetitionSeason records league results for registered clubs and exposes a ranked table.
+- Competition UI, fixture duplicate prevention, cloud synchronization, and live online multiplayer transport are not implemented yet.
