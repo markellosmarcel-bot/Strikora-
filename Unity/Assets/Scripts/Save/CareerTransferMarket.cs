@@ -11,6 +11,7 @@ namespace Strikora.Save
             var save = CareerSaveService.Load();
             if (save.ownedAthleteIds == null) save.ownedAthleteIds = new List<string>();
             if (save.athleteRecords == null) save.athleteRecords = new List<CareerAthleteRecord>();
+            save.athleteRecords.RemoveAll(record => record == null || string.IsNullOrWhiteSpace(record.athleteId));
             if (save.freeAgentIds == null) save.freeAgentIds = new List<string>();
             return save;
         }
@@ -51,7 +52,7 @@ namespace Strikora.Save
             if (string.IsNullOrWhiteSpace(athleteId) || seasons < 1 || signingBonus < 0)
             { error = "Invalid renewal terms."; return false; }
             var save = LoadSafe();
-            var player = save.athleteRecords.Find(x => x.athleteId == athleteId);
+            var player = save.athleteRecords.Find(x => x != null && x.athleteId == athleteId);
             if (player == null || !save.ownedAthleteIds.Contains(athleteId))
             { error = "Player is not in your squad."; return false; }
             if (save.currency < signingBonus) { error = "Not enough virtual currency."; return false; }
@@ -72,5 +73,8 @@ namespace Strikora.Save
         }
         public static bool IsOwned(string athleteId) =>
             !string.IsNullOrWhiteSpace(athleteId) && LoadSafe().ownedAthleteIds.Contains(athleteId);
+
+        public static bool IsFreeAgent(string athleteId) =>
+            !string.IsNullOrWhiteSpace(athleteId) && LoadSafe().freeAgentIds.Contains(athleteId);
     }
 }
