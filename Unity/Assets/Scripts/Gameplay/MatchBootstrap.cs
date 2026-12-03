@@ -9,6 +9,7 @@ namespace Strikora.Gameplay
         [SerializeField] private Material pitchMaterial;
         [SerializeField] private GameObject humanoidAthletePrefab;
         [SerializeField] private int athletesPerSide = 5;
+        [SerializeField] private bool allowPlaceholderCapsulesInEditor = true;
 
         private void Start()
         {
@@ -49,13 +50,24 @@ namespace Strikora.Gameplay
                 GameObject athlete;
                 if (humanoidAthletePrefab != null)
                     athlete = Instantiate(humanoidAthletePrefab, position, Quaternion.identity);
-                else
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                else if (allowPlaceholderCapsulesInEditor)
                 {
                     athlete = GameObject.CreatePrimitive(PrimitiveType.Capsule);
                     athlete.transform.position = position;
-                    Renderer renderer = athlete.GetComponent<Renderer>();
-                    renderer.material.color = fallbackColor;
+                    var renderer = athlete.GetComponent<Renderer>();
+                    renderer.sharedMaterial = new Material(Shader.Find("Standard"));
+                    renderer.sharedMaterial.color = fallbackColor;
+                    Debug.LogWarning("STRIKORA development placeholder active; assign real Humanoid prefabs before release.");
                 }
+                else return;
+#else
+                else
+                {
+                    Debug.LogError("STRIKORA release blocked: assign a real Humanoid athlete prefab.");
+                    return;
+                }
+#endif
                 athlete.name = (center.x < 0 ? "Home Athlete " : "Away Athlete ") + (i + 1);
                 if (athlete.GetComponent<CharacterController>() == null) athlete.AddComponent<CharacterController>();
                 if (athlete.GetComponent<AthleteController>() == null) athlete.AddComponent<AthleteController>();
