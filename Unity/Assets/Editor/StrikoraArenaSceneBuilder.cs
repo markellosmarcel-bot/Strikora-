@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using Strikora.Gameplay;
 using Strikora.Teams;
+using Strikora.Performance;
 
 namespace Strikora.Editor
 {
@@ -39,13 +40,12 @@ namespace Strikora.Editor
             GameObject root = new GameObject("STRIKORA FOOTBALL ARENA");
             CreateBox("Pitch", new Vector3(0f, -0.25f, 0f), new Vector3(68f, 0.5f, 108f), root.transform);
             CreatePitchMarkings(root.transform);
-            CreateFootballGoal("North Goal", new Vector3(0f, 0f, 51f), MatchSide.Away, root.transform);
-            CreateFootballGoal("South Goal", new Vector3(0f, 0f, -51f), MatchSide.Home, root.transform);
-            CreateStands(root.transform, 70f, 110f);
-
             GameObject systems = new GameObject("Match Systems");
-            systems.AddComponent<MatchScoreboard>();
+            MatchScoreboard scoreboard = systems.AddComponent<MatchScoreboard>();
             systems.AddComponent<MatchClock>();
+            CreateFootballGoal("North Goal", new Vector3(0f, 0f, 51f), MatchSide.Away, root.transform, scoreboard);
+            CreateFootballGoal("South Goal", new Vector3(0f, 0f, -51f), MatchSide.Home, root.transform, scoreboard);
+            CreateStands(root.transform, 70f, 110f);
             systems.AddComponent<MatchFlowController>();
             systems.AddComponent<FootballMatchRules>();
             systems.AddComponent<PerformanceManager>();
@@ -63,12 +63,11 @@ namespace Strikora.Editor
             GameObject root = new GameObject("STRIKORA BASKETBALL ARENA");
             CreateBox("Court", new Vector3(0f, -0.25f, 0f), new Vector3(30f, 0.5f, 56f), root.transform);
             CreateBasketballMarkings(root.transform);
-            CreateBasketballHoop("North Basket - Away scores", new Vector3(0f, 3.05f, 25.4f), MatchSide.Away, root.transform);
-            CreateBasketballHoop("South Basket - Home scores", new Vector3(0f, 3.05f, -25.4f), MatchSide.Home, root.transform);
-            CreateStands(root.transform, 34f, 62f);
-
             GameObject systems = new GameObject("Match Systems");
             MatchScoreboard scoreboard = systems.AddComponent<MatchScoreboard>();
+            CreateBasketballHoop("North Basket - Away scores", new Vector3(0f, 3.05f, 25.4f), MatchSide.Away, root.transform, scoreboard);
+            CreateBasketballHoop("South Basket - Home scores", new Vector3(0f, 3.05f, -25.4f), MatchSide.Home, root.transform, scoreboard);
+            CreateStands(root.transform, 34f, 62f);
             systems.AddComponent<MatchClock>();
             BasketballMatchFlowController flow = systems.AddComponent<BasketballMatchFlowController>();
             SerializedObject flowData = new SerializedObject(flow);
@@ -118,7 +117,7 @@ namespace Strikora.Editor
             CreateBox("South Penalty Area Front", new Vector3(0f, y, -35f), new Vector3(40f, 0.03f, 0.16f), parent);
         }
 
-        private static void CreateFootballGoal(string name, Vector3 center, MatchSide scoringSide, Transform parent)
+        private static void CreateFootballGoal(string name, Vector3 center, MatchSide scoringSide, Transform parent, MatchScoreboard scoreboard)
         {
             Transform goal = new GameObject(name).transform;
             goal.SetParent(parent, false);
@@ -134,7 +133,7 @@ namespace Strikora.Editor
             trigger.size = new Vector3(7.2f, 2.2f, 1.8f);
             GoalScoringTrigger scoring = volume.AddComponent<GoalScoringTrigger>();
             SetReference(scoring, "scoringSide", (int)scoringSide);
-            // Scoreboard is wired by the scene's Match Systems object after construction.
+            SetObjectReference(scoring, "scoreboard", scoreboard);
             EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
         }
 
@@ -148,7 +147,7 @@ namespace Strikora.Editor
             CreateBox("Half Court Line", new Vector3(0f, y, 0f), new Vector3(29.4f, 0.03f, 0.15f), parent);
         }
 
-        private static void CreateBasketballHoop(string name, Vector3 center, MatchSide scoringSide, Transform parent)
+        private static void CreateBasketballHoop(string name, Vector3 center, MatchSide scoringSide, Transform parent, MatchScoreboard scoreboard)
         {
             Transform assembly = new GameObject(name).transform;
             assembly.SetParent(parent, false);
@@ -171,6 +170,7 @@ namespace Strikora.Editor
             trigger.size = new Vector3(0.75f, 0.55f, 0.75f);
             BasketballHoop hoop = triggerObject.AddComponent<BasketballHoop>();
             SetReference(hoop, "scoringSide", (int)scoringSide);
+            SetObjectReference(hoop, "scoreboard", scoreboard);
         }
 
         private static void CreateBall(Vector3 position, Transform parent, string label)
@@ -225,6 +225,15 @@ namespace Strikora.Editor
             SerializedProperty property = data.FindProperty(propertyName);
             if (property != null && property.propertyType == SerializedPropertyType.Enum)
                 property.enumValueIndex = enumValue;
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void SetObjectReference(Object target, string propertyName, Object value)
+        {
+            SerializedObject data = new SerializedObject(target);
+            SerializedProperty property = data.FindProperty(propertyName);
+            if (property != null && property.propertyType == SerializedPropertyType.ObjectReference)
+                property.objectReferenceValue = value;
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 
