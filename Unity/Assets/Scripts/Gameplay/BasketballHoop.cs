@@ -3,17 +3,32 @@ using System;
 
 namespace Strikora.Gameplay
 {
-    /// <summary>Simple trigger-based scoring volume. Place trigger below the rim.</summary>
+    /// <summary>Scores only a descending ball crossing the hoop trigger.</summary>
     [RequireComponent(typeof(Collider))]
     public sealed class BasketballHoop : MonoBehaviour
     {
         public event Action<int> OnScore;
-        [SerializeField] private int points = 2;
-        private void Reset() { GetComponent<Collider>().isTrigger = true; }
+        [SerializeField, Min(1)] private int points = 2;
+        [SerializeField] private MatchSide scoringSide = MatchSide.Home;
+        [SerializeField] private MatchScoreboard scoreboard;
+        private void Reset()
+        {
+            Collider trigger = GetComponent<Collider>();
+            trigger.isTrigger = true;
+        }
 
         private void OnTriggerEnter(Collider other)
         {
-            if (other.GetComponentInParent<SportsBall>() == null) return;
+            SportsBall ball = other.GetComponentInParent<SportsBall>();
+            if (ball == null) return;
+            Rigidbody body = ball.GetComponent<Rigidbody>();
+            if (body == null || body.velocity.y >= -0.05f) return;
+
+            if (scoreboard != null)
+            {
+                if (scoringSide == MatchSide.Home) scoreboard.AddHome(points);
+                else scoreboard.AddAway(points);
+            }
             OnScore?.Invoke(points);
         }
     }
