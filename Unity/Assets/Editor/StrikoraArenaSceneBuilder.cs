@@ -92,8 +92,10 @@ namespace Strikora.Editor
             TeamLineup homeLineup = CreateTeamAnchor("Home Five - Assign TeamLineup asset", new Vector3(0f, 0f, -20f), root.transform);
             SetObjectReference(basketballHud, "homeLineup", homeLineup);
             SetObjectReference(homeLineup, "ballTarget", basketballBall.transform);
+            SetBoolReference(homeLineup, "basketballMode", true);
             TeamLineup awayLineup = CreateTeamAnchor("Away Five - Assign TeamLineup asset", new Vector3(0f, 0f, 20f), root.transform);
             SetObjectReference(awayLineup, "ballTarget", basketballBall.transform);
+            SetBoolReference(awayLineup, "basketballMode", true);
             systems.AddComponent<PerformanceManager>();
             return SaveScene(scene, "STRIKORA_Basketball.unity");
         }
