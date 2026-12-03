@@ -1,4 +1,5 @@
 using UnityEngine;
+using Strikora.Gameplay;
 namespace Strikora.Teams {
  [CreateAssetMenu(fileName="Team",menuName="STRIKORA/Team")]
  public sealed class TeamDefinition : ScriptableObject {
