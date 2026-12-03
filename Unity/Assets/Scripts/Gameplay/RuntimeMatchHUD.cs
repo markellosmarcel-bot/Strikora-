@@ -128,9 +128,7 @@ namespace Strikora.Gameplay
             Image handleImage = handleObject.GetComponent<Image>();
             handleImage.color = new Color(0.85f, 0.9f, 1f, 0.82f);
             VirtualJoystick control = baseObject.GetComponent<VirtualJoystick>();
-            var serialized = new UnityEditor.SerializedObject(control);
-            serialized.FindProperty("handle").objectReferenceValue = handle;
-            serialized.ApplyModifiedPropertiesWithoutUndo();
+            control.ConfigureHandle(handle);
             joystick = control;
         }
 
