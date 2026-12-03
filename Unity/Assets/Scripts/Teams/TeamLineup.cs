@@ -1,4 +1,5 @@
 using UnityEngine;
+using Strikora.Gameplay;
 using System.Collections.Generic;
 namespace Strikora.Teams {
  [System.Serializable] public sealed class LineupSlot {
