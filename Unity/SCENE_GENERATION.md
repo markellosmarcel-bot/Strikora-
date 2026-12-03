@@ -37,4 +37,4 @@ The generator adds the new scenes to Build Settings as **disabled** entries so a
 
 ## Verification status
 
-The generator, runtime HUD and scoring/AI wiring are committed source code. The scenes are generated only when the menu command is run inside Unity Editor. This repository update does not itself run Unity Editor, generate .unity scene files, import 3D art, compile C#, or produce device builds. The lightweight AI and HUD are first playable foundations, not finished simulation systems.
+The generator, runtime HUD and scoring/AI wiring are committed source code. The scenes can be generated from the Unity Editor menu or automatically by the manual GitHub Actions build entry point. This repository update does not itself run Unity Editor, generate .unity scene files, import 3D art, compile C#, or produce device builds. The lightweight AI and HUD are first playable foundations, not finished simulation systems.
