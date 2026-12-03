@@ -123,6 +123,7 @@ namespace Strikora.Gameplay
             CreateButton(preMatchGroup.transform, "15 MIN", new Vector2(0f, 42f), new Vector2(140f, 64f), () => SelectDuration(15));
             CreateButton(preMatchGroup.transform, "30 MIN", new Vector2(170f, 42f), new Vector2(140f, 64f), () => SelectDuration(30));
             CreateButton(preMatchGroup.transform, "START", new Vector2(0f, -42f), new Vector2(220f, 72f), StartMatch);
+            selectionText.text = Localize("match.length", "MATCH LENGTH") + ": " + MatchDurationSettings.SelectedMinutes + " MIN";
 
             CreateButton(canvasObject.transform, "PAUSE", new Vector2(830f, -80f), new Vector2(150f, 62f), PauseMatch,
                 new Vector2(1f, 1f), new Vector2(1f, 1f));
@@ -146,8 +147,8 @@ namespace Strikora.Gameplay
             baseObject.transform.SetParent(parent, false);
             RectTransform rect = baseObject.GetComponent<RectTransform>();
             rect.anchorMin = rect.anchorMax = new Vector2(0f, 0f);
-            rect.pivot = new Vector2(0f, 0f);
-            rect.anchoredPosition = new Vector2(90f, 90f);
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = new Vector2(200f, 200f);
             rect.sizeDelta = new Vector2(220f, 220f);
             Image baseImage = baseObject.GetComponent<Image>();
             baseImage.color = new Color(0.08f, 0.1f, 0.14f, 0.58f);
