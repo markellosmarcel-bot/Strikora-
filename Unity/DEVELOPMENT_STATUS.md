@@ -41,3 +41,9 @@ No rigged realistic human models or animation libraries have been imported; full
 - MatchClock exposes a configurable duration for period-based football flow.
 - BasketballScoring provides validated 1/2/3-point scoring calls through MatchScoreboard.
 - StrikoraLocalization includes starter UI labels in all eleven requested languages, saves language choice locally and exposes Arabic RTL state.
+
+- FootballMatchRules tracks confirmed fouls, penalty awards and player cautions/send-offs; foul detection must be supplied by the referee/gameplay layer.
+- MatchStatistics tracks shots, passes, tackles, corners, offsides, fouls, saves and possession time.
+- BasketballPossession coordinates team possession, turnovers, offensive rebounds and shot-clock violations.
+- BasketballShotClock now resets to 14 seconds on an offensive rebound and emits remaining-time updates.
+- SubstitutionManager now tracks the five-substitution limit and three substitution windows; half-time can be opened without consuming a window.
