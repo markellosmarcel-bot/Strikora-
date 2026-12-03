@@ -28,7 +28,9 @@ namespace Strikora.Editor
             Warnings.Clear();
             Passed.Clear();
 
-            CheckFolder("Assets/Scenes", "Scene assets");
+            CheckFolder("Assets/Scenes", "Legacy scene folder");
+            CheckFolder("Assets/STRIKORA/Scenes", "Generated STRIKORA arena scene folder");
+            CheckArenaSceneFiles();
             CheckFolder("Assets/Characters", "Character asset folder");
             CheckFolder("Assets/Animations", "Animation asset folder");
             CheckFolder("Assets/Audio", "Audio asset folder");
@@ -55,6 +57,20 @@ namespace Strikora.Editor
         {
             if (AssetDatabase.IsValidFolder(path)) Passed.Add(label + ": folder exists");
             else Errors.Add(label + ": missing " + path);
+        }
+
+
+        private static void CheckArenaSceneFiles()
+        {
+            string[] required = {
+                "Assets/STRIKORA/Scenes/STRIKORA_Football.unity",
+                "Assets/STRIKORA/Scenes/STRIKORA_Basketball.unity"
+            };
+            foreach (string path in required)
+            {
+                if (File.Exists(path)) Passed.Add("Arena scene asset exists: " + path);
+                else Errors.Add("Arena scene not generated yet. Run STRIKORA > Scenes > Generate Football and Basketball Foundations: " + path);
+            }
         }
 
         private static void CheckBuildScenes()
