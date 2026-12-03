@@ -32,6 +32,12 @@ namespace Strikora.Localization
             { "match.minutes10", new[] { "10 minutes", "10 minutes", "Dakika 10", "١٠ دقائق", "10 minutos", "10 minutos", "10 Minuten", "10 minuti", "10 dakika", "10分钟", "10分" } },
             { "match.minutes15", new[] { "15 minutes", "15 minutes", "Dakika 15", "١٥ دقيقة", "15 minutos", "15 minutos", "15 Minuten", "15 minuti", "15 dakika", "15分钟", "15分" } },
             { "match.minutes30", new[] { "30 minutes", "30 minutes", "Dakika 30", "٣٠ دقيقة", "30 minutos", "30 minutos", "30 Minuten", "30 minuti", "30 dakika", "30分钟", "30分" } },
+            { "match.start", new[] { "Démarrer", "Start", "Anza", "ابدأ", "Iniciar", "Iniciar", "Starten", "Inizia", "Başlat", "开始", "開始" } },
+            { "match.continue", new[] { "Continuer", "Continue", "Endelea", "متابعة", "Continuar", "Continuar", "Weiter", "Continua", "Devam et", "继续", "続ける" } },
+            { "match.pass", new[] { "Passe", "Pass", "Pasi", "تمرير", "Pase", "Passe", "Pass", "Passaggio", "Pas", "传球", "パス" } },
+            { "match.shoot", new[] { "Tirer", "Shoot", "Piga shuti", "تسديد", "Disparar", "Arremessar", "Schießen", "Tira", "Şut", "射门", "シュート" } },
+            { "match.sprint", new[] { "Sprint", "Sprint", "Kimbia", "انطلاق", "Sprint", "Sprint", "Sprint", "Scatto", "Sprint", "冲刺", "ダッシュ" } },
+            { "match.length", new[] { "Durée du match", "Match length", "Muda wa mechi", "مدة المباراة", "Duración del partido", "Duração da partida", "Spieldauer", "Durata della partita", "Maç süresi", "比赛时长", "試合時間" } },
             { "match.overtime", new[] { "Prolongation", "Overtime", "Muda wa ziada", "وقت إضافي", "Prórroga", "Prolongamento", "Verlängerung", "Supplementari", "Uzatma", "加时赛", "延長戦" } },
             { "common.loading", new[] { "Chargement…", "Loading…", "Inapakia…", "جارٍ التحميل…", "Cargando…", "A carregar…", "Wird geladen…", "Caricamento…", "Yükleniyor…", "正在加载…", "読み込み中…" } },
             { "common.error", new[] { "Une erreur est survenue", "Something went wrong", "Hitilafu imetokea", "حدث خطأ", "Se ha producido un error", "Ocorreu um erro", "Ein Fehler ist aufgetreten", "Si è verificato un errore", "Bir hata oluştu", "发生错误", "エラーが発生しました" } }
