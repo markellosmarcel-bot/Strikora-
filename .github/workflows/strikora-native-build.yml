@@ -33,7 +33,7 @@ jobs:
           unityVersion: 6000.0.65f1
           targetPlatform: ${{ inputs.target == 'android-apk' && 'Android' || inputs.target == 'android-aab' && 'Android' || inputs.target == 'windows' && 'StandaloneWindows64' || inputs.target == 'linux' && 'StandaloneLinux64' || inputs.target == 'macos' && 'StandaloneOSX' || 'iOS' }}
           buildMethod: Strikora.Editor.StrikoraBuildAutomation.BuildFromCI
-          buildPath: Builds/CI
+          buildPath: Builds
           allowDirtyBuild: true
 
       - name: Upload native build
