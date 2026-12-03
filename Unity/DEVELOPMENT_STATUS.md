@@ -122,3 +122,11 @@ The project still requires real humanoid 3D assets and animation clips, complete
 - Updated the legacy training bootstrap to reject missing or invalid Humanoid prefabs. Capsule placeholder athletes are no longer generated.
 - The scene generator registers its scenes as disabled Build Settings entries. Human 3D assets, full HUD, player/team assignments, touch controls, AI/possession wiring, compilation and device tests remain release blockers.
 - The Editor menu must be run in Unity to create the actual `.unity` files. The source code has been committed; no generated scene or native binary is claimed in this GitHub-only workflow.
+
+
+## Athlete ball actions (source committed)
+
+- Added `AthleteBallActions.cs` with public `Pass()`, `Shoot()`, and `SetBasketballMode(bool)` methods for mobile HUD buttons or other UI.
+- The component finds the closest `SportsBall` within its interaction radius, applies a directional impulse through the existing ball controller, and uses optional `Pass` / `Shoot` Animator triggers only when those triggers exist.
+- Keyboard fallback: `E` pass, `F` shoot, `Q` toggle basketball mode. The profile spawner attaches this component to validated Humanoid athletes.
+- This is source-level integration only. The action buttons still need to be connected in the generated scene/HUD, and the actual feel, animations, and physics need Unity play-mode testing.
