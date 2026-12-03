@@ -10,6 +10,8 @@ namespace Strikora.Input
         [SerializeField, Range(20f, 200f)] private float radius = 80f;
         public Vector2 Value { get; private set; }
 
+        public void ConfigureHandle(RectTransform targetHandle) { handle = targetHandle; }
+
         public void OnPointerDown(PointerEventData eventData) => OnDrag(eventData);
 
         public void OnDrag(PointerEventData eventData)
